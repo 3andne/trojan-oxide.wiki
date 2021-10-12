@@ -6,7 +6,7 @@ Author: `3andne`.
 
 ## Overview
 
-With the increasing efforts to make the Internet safer, a significant amount of daily network traffic is secured by TLS. This creates `Redundant Encryption` in a TLS based proxy, which takes up extra computation and increases latency. Some previous works ([xtls](https://xtls.github.io/)) have addressed this problem. However, the need to use a forked TLS library may create loopholes. Furthermore, the implementation is not easy to port to other languages. 
+With the increasing efforts to make the Internet safer, a significant amount of daily network traffic is secured by TLS. This creates `Redundant Encryption` in a TLS based proxy, which encrypts already encrypted TLS streams, thus taking up extra computation and increasing latency. Some previous works ([xtls](https://xtls.github.io/)) have addressed this problem. However, the need to use a forked TLS library may create loopholes. Furthermore, the implementation is not easy to port to other languages. 
 
 The Lite-LTS is another attempt to fix this problem without using a forked TLS library. This is achieved through a process called the `Lite-TLS handshake`. In short, when an inner TLS handshake is detected, we perform a `Lite-TLS handshake` to allow the client and server to leave the TLS tunnel simultaneously at a cost of an additional 0.5 round trip time.
 
